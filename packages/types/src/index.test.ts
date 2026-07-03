@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import type { RecordedSession } from './index';
+import type { RecordingSession } from './index';
 
 describe('types package', () => {
-  it('supports RecordedSession shapes', () => {
-    const session: RecordedSession = {
+  it('supports RecordingSession shapes', () => {
+    const session: RecordingSession = {
       id: '1',
       name: 'a',
       createdAt: new Date().toISOString(),
+      status: 'created',
       events: []
     };
     expect(session.name).toBe('a');
