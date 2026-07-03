@@ -1,0 +1,38 @@
+version: '3.9'
+services:
+  web:
+    build: .
+    command: pnpm --dir apps/web dev --hostname 0.0.0.0
+    ports:
+      - '3000:3000'
+    environment:
+      NEXT_PUBLIC_API_URL: 'http://localhost:3000/api'
+      DATABASE_URL: 'postgresql://postgres:postgres@db:5432/qpilot'
+      REDIS_URL: 'redis://redis:6379'
+    depends_on:
+      - db
+      - redis
+  recorder:
+    build: .
+    command: pnpm --dir services/recorder dev
+    environment:
+      PORT: 4001
+      DATABASE_URL: 'postgresql://postgres:postgres@db:5432/qpilot'
+      REDIS_URL: 'redis://redis:6379'
+    ports:
+      - '4001:4001'
+    depends_on:
+      - db
+      - redis
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: qpilot
+    ports:
+      - '5432:5432'
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '6379:6379'

@@ -1,0 +1,63 @@
+{
+  "name": "qpilot",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@8.10.0",
+  "scripts": {
+    "build": "turbo run build --filter=!apps/desktop",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "prepare": "husky install",
+    "format": "prettier --write .",
+    "prisma": "prisma"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^17.0.3",
+    "@commitlint/config-conventional": "^17.0.3",
+    "@prisma/client": "^5.14.0",
+    "@types/node": "^20.11.0",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "@playwright/test": "^1.44.0",
+    "axios": "^1.5.0",
+    "dotenv": "^16.4.0",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.2.5",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-import": "^2.29.0",
+    "eslint-plugin-jsx-a11y": "^6.8.0",
+    "eslint-plugin-react": "^7.33.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "fastify": "^4.22.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^14.0.0",
+    "next": "^14.2.5",
+    "pino": "^8.18.0",
+    "prettier": "^3.0.0",
+    "prisma": "^5.14.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "turbo": "^1.10.0",
+    "typescript": "^5.6.0",
+    "vitest": "^1.5.6",
+    "zod": "^3.24.0",
+    "redis": "^6.1.0",
+    "@fastify/cors": "^11.2.0",
+    "ts-node": "^10.9.1"
+  },
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*"
+  ],
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,json,md}": [
+      "prettier --write",
+      "eslint --fix"
+    ]
+  }
+}

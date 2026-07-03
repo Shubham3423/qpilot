@@ -1,0 +1,10 @@
+{
+  "name": "@qpilot/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "echo 'Desktop placeholder'",
+    "lint": "echo 'No desktop build yet'",
+    "test": "echo 'No desktop tests yet'"
+  }
+}
