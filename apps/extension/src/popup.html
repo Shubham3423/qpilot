@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QPilot Recorder</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 16px; width: 280px; }
+      button { margin: 4px 0; width: 100%; padding: 10px; font-size: 14px; }
+      #status { margin-bottom: 16px; font-weight: bold; }
+      #events { max-height: 180px; overflow:auto; margin-top:12px; white-space: pre-wrap; background:#f6f6f6; padding:8px; border-radius:8px; font-size:12px; }
+    </style>
+  </head>
+  <body>
+    <div id="status">Loading...</div>
+    <button id="start">Start Recording</button>
+    <button id="stop" disabled>Stop Recording</button>
+    <button id="export">Export JSON</button>
+    <div id="events"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>
